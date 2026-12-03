@@ -143,6 +143,6 @@ ipados-home-indicator/
 
 见 [CHANGELOG.md](CHANGELOG.md)。
 
-## 许可
+## 许可证
 
-本项目暂未附带开源许可证，默认保留所有权利。如需在其它项目中使用，请先联系仓库作者。
+MIT License，详见 [LICENSE](LICENSE)。
