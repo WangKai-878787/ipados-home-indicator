@@ -1,0 +1,56 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>HomeIndicatorWinUI</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- 打包成自带 .NET 运行时，目标机器不需要预装 .NET 9 Desktop Runtime。
+         此前是 framework-dependent：MSI 里没有 coreclr.dll/hostfxr.dll，
+         缺运行时的机器会直接起不来。 -->
+    <SelfContained>true</SelfContained>
+    <!-- 自定义 Main：同一 exe 支持提权助手模式，助手复用主程序的 .NET 运行时 -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>HomeIndicatorWinUI</AssemblyName>
+    <!-- 程序图标：9 帧多尺寸 ico（16/20/24/32/40/48/64/128/256），同时决定 exe、任务栏、
+         设置窗口、快捷方式与安装包（ARP/快捷方式引用同一个 ico 文件）里显示的图标。 -->
+    <ApplicationIcon>..\assets\icon\app-icon.ico</ApplicationIcon>
+    <Version>0.0.23</Version>
+    <AssemblyVersion>0.0.23.0</AssemblyVersion>
+    <FileVersion>0.0.23.0</FileVersion>
+    <InformationalVersion>0.0.23 Beta 23</InformationalVersion>
+    <Product>Surface(TM) 小白条 Beta 23</Product>
+    <AssemblyTitle>Surface(TM) 小白条 Beta 23</AssemblyTitle>
+    <Description>Surface(TM) 小白条 Beta 23</Description>
+    <Company>Banqiao Holdings</Company>
+    <Copyright>© Banqiao Holdings</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 关于页显示的大图：必须复制到输出/发布目录，否则会出现“开发环境有、装上没有”。 -->
+    <Content Include="..\assets\icon\app-icon-1024.png" Link="assets\icon\app-icon-1024.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <!-- 同时内嵌一份：安装后工作目录/子目录映射不可靠，关于页只认程序集里的这一份。 -->
+    <EmbeddedResource Include="..\assets\icon\app-icon-1024.png"
+                      Link="assets\icon\app-icon-1024.png"
+                      LogicalName="HomeIndicatorWinUI.assets.icon.app-icon-1024.png" />
+    <!-- 登录任务定义：设置页“重新注册管理员助手”按这份模板重建任务（与 MSI 装到安装目录的是同一份）。 -->
+    <EmbeddedResource Include="..\installer\ElevatedHelperTask.xml"
+                      Link="ElevatedHelperTask.xml"
+                      LogicalName="HomeIndicatorWinUI.ElevatedHelperTask.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+  </ItemGroup>
+</Project>

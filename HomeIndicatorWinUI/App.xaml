@@ -1,0 +1,60 @@
+<Application
+    x:Class="HomeIndicatorWinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--
+                ComboBox 下拉是独立 HWND（PopupWindowSiteBridge），根窗口的 backdrop 不继承。
+                系统默认给的是带透明度的 Acrylic/半透明画刷，落到独立 HWND 上就会看起来发灰、发透。
+                这里统一改成不透明实色，并跟随深浅主题；不要再用 CardBackgroundFillColorDefaultBrush
+                这类带 Alpha 的画刷。
+            -->
+            <Thickness x:Key="ComboBoxDropDownBorderThickness">1</Thickness>
+            <CornerRadius x:Key="OverlayCornerRadius">4</CornerRadius>
+
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <!-- 与页面底色一致：Light 下为 #F3F3F3 -->
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FFF3F3F3" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#22000000" />
+
+                    <SolidColorBrush x:Key="ComboBoxItemBackground" Color="#FFF3F3F3" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#FFE8E8E8" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="#FFDCDCDC" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#FFDDE7F5" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#FFD2E0F1" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#FFC6D6EB" />
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="Dark">
+                    <!-- 与页面底色一致：Dark 下为 #202020 -->
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FF202020" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#24FFFFFF" />
+
+                    <SolidColorBrush x:Key="ComboBoxItemBackground" Color="#FF202020" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#FF2E2E2E" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="#FF383838" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#FF2C3E52" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#FF354A61" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#FF3D556F" />
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FF000000" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackground" Color="#FF000000" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#FF1A1A1A" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="#FF333333" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#FF003366" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#FF004080" />
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#FF005099" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

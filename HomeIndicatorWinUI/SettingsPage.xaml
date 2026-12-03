@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HomeIndicatorWinUI.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <!-- Stretch + MaxWidth：宽度必须由视口决定，不能由“本页最宽的那张卡片”决定，
+             否则每页居中后左边缘各不相同（Beta 8 实测五页差 31.4 DIP）。 -->
+        <StackPanel x:Name="BodyRoot"
+                    Spacing="4"
+                    MaxWidth="1000"
+                    HorizontalAlignment="Stretch"
+                    Padding="36,20,36,40" />
+    </ScrollViewer>
+</Page>

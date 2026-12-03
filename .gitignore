@@ -1,0 +1,26 @@
+# 构建产物
+bin/
+obj/
+dist/
+artifacts/
+installer/obj/
+installer/tools/
+
+# 安装包与镜像
+*.msi
+*.msix
+*.msixbundle
+*.bmp
+
+# 运行时数据
+logs/
+*.log
+config.ini
+
+# 编辑器 / 系统
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
