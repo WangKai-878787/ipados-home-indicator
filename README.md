@@ -53,7 +53,7 @@
 需要 .NET 9 SDK。Windows App SDK 与 BuildTools 通过 NuGet 还原，不需要安装 Windows SDK 工作负载。
 
 ```powershell
-git clone https://github.com/WangKai-8787/ipados-home-indicator.git
+git clone https://github.com/WangKai-878787/ipados-home-indicator.git
 cd ipados-home-indicator
 .\build.ps1
 ```
